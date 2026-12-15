@@ -1,0 +1,40 @@
+/* alock website: one plain page. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #16181d; --muted: #5d6470; --line: #e3e5ea; --accent: #2f6bff; --field: #f6f7f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1014; --fg: #f2f3f5; --muted: #9aa0ab; --line: #2a2d35; --accent: #6f9bff; --field: #1a1c22; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+header { padding: 28px 0 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: inherit; text-decoration: none; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.02em; margin: 44px 0 14px; }
+h2 { font-size: 21px; margin: 48px 0 10px; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 22px 0 6px; }
+.btn {
+  display: inline-block; border: 0; border-radius: 8px; padding: 11px 18px;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+form { margin-top: 16px; }
+label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+input, textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--field); color: inherit; font: inherit;
+}
+textarea { min-height: 96px; resize: vertical; }
+form .btn { margin-top: 16px; }
+footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+footer p { color: var(--muted); font-size: 14px; }

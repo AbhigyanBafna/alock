@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alock: fast-forwards ads on JioHotstar</title>
+<meta name="description" content="A free, open source Chrome extension that fast-forwards video ads on JioHotstar. Your show stays at normal speed.">
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="icon128.png" alt="">alock</a>
+</header>
+<main>
+  <h1>alock fast-forwards ads on JioHotstar.</h1>
+  <p>It's a free Chrome extension. When an ad break starts, the ad plays at up to 16x. When your show comes back, so does normal speed.</p>
+  <div class="actions">
+    <a class="btn" href="https://chromewebstore.google.com/detail/ibdejgoficgojmkkppnngkodndankolb">Add to Chrome</a>
+    <a href="https://github.com/AbhigyanBafna/alock">Source on GitHub</a>
+  </div>
+  <p class="muted">Free.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Speeds up the ad video during ad breaks on JioHotstar (hotstar.com).</li>
+    <li>Leaves your show at normal speed.</li>
+    <li>Blocks nothing. The ad still loads and plays.</li>
+    <li>Lets you pick the top speed, from 2x to 16x.</li>
+    <li>Keeps a count of the time you've saved. Mostly for bragging.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Add alock from the Chrome Web Store.</li>
+    <li>If you use an ad blocker, turn it off for hotstar.com. alock needs the ad to actually play.</li>
+    <li>Open JioHotstar and watch something. During an ad you'll see a small "Fast-forwarding ad" badge.</li>
+  </ol>
+  <p>That's the whole setup.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>JioHotstar only. It does nothing on any other site.</li>
+    <li>Desktop Chrome only. No phones, no TV apps.</li>
+    <li>Ads still play, for less time. How much less depends on the speed you pick.</li>
+    <li>JioHotstar changes its player now and then. When that happens alock can stop working.</li>
+    <li>It's a side project by one person. I can't tell you how JioHotstar will treat it, so use it at your own call.</li>
+  </ul>
+
+  <h2 id="request">Request a site</h2>
+  <p>Want alock on another site? Tell me which one. I read every request. Whether one gets built is up to me, and there's no timeline.</p>
+  <form id="request-form">
+    <label for="site">Which site?</label>
+    <input id="site" name="site" required maxlength="200" placeholder="example.com">
+    <label for="note">Anything else? (optional)</label>
+    <textarea id="note" name="note" maxlength="1000"></textarea>
+    <button class="btn" type="submit">Send request</button>
+  </form>
+  <p class="muted">This opens your email app with the request filled in. Or just write to <a href="mailto:alock@abhigyan.tech">alock@abhigyan.tech</a>.</p>
+
+  <h2>Privacy</h2>
+  <p>alock collects nothing. The time-saved count stays in your browser. So do your settings, unless Chrome sync is on, in which case Chrome copies them to your other browsers. The extension makes no network requests of its own. <a href="privacy.html">Privacy policy</a>.</p>
+</main>
+<footer>
+  <p>alock is free and open source (MIT). <a href="https://github.com/AbhigyanBafna/alock">GitHub</a> · <a href="privacy.html">Privacy</a></p>
+  <p>alock is an independent project and is not affiliated with, endorsed by, or connected to JioHotstar, JioStar or any streaming service. All trademarks belong to their owners.</p>
+</footer>
+</div>
+<script>
+  document.getElementById('request-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const site = document.getElementById('site').value.trim();
+    const note = document.getElementById('note').value.trim();
+    const body = `Site: ${site}\n\n${note}`;
+    location.href = 'mailto:alock@abhigyan.tech?subject=' +
+      encodeURIComponent(`alock site request: ${site}`) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>

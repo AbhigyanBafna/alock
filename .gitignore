@@ -4,3 +4,4 @@ temp.txt
 dist/
 .env
 .env.*
+CLAUDE.md

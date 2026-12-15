@@ -1,0 +1,6 @@
+.DS_Store
+temp.txt
+*.zip
+dist/
+.env
+.env.*

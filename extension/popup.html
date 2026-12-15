@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#0f1014; --card:#1a1c22; --fg:#f2f3f5; --muted:#9aa0ab; --accent:#4f8cff; --warn:#e8b04a; }
+  * { box-sizing: border-box; }
+  body { margin:0; width:300px; background:var(--bg); color:var(--fg);
+         font:14px/1.4 system-ui,-apple-system,sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px; }
+  h1 { font-size:16px; margin:0; letter-spacing:.01em; }
+  .card { background:var(--card); margin:0 12px 10px; border-radius:10px; padding:12px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .row + .row { margin-top:10px; }
+  label { color:var(--fg); }
+  .sub { color:var(--muted); font-size:12px; }
+  input[type=range] { width:100%; accent-color:var(--accent); margin-top:6px; }
+  .switch { position:relative; width:36px; height:20px; flex:none; }
+  .switch input { opacity:0; width:0; height:0; }
+  .switch span { position:absolute; inset:0; background:#3a3d46; border-radius:999px; transition:.15s; cursor:pointer; }
+  .switch span::after { content:""; position:absolute; width:16px; height:16px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s; }
+  .switch input:checked + span { background:var(--accent); }
+  .switch input:checked + span::after { transform:translateX(16px); }
+  .stat { font-size:22px; font-weight:700; }
+  .warn { color:var(--warn); font-size:12px; margin-top:8px; display:none; }
+  footer { padding:0 16px 12px; }
+  .seg { display:flex; background:#2a2d35; border-radius:8px; padding:2px; }
+  .seg button { border:0; background:none; color:var(--muted); font:inherit; font-size:12px; padding:4px 10px; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  #modeHint { margin:6px 0 2px; }
+  .links { display:flex; gap:12px; margin-top:8px; }
+  .links a { color:var(--accent); font-size:12px; text-decoration:none; cursor:pointer; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>⏩ alock</h1>
+    <label class="switch" title="Enable"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <div class="card">
+    <div class="row"><label for="speed">Ad speed</label><strong id="speedVal">16×</strong></div>
+    <input type="range" id="speed" min="2" max="16" step="1">
+    <div class="warn" id="warn">Above 4x, Chrome mutes the ad.</div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label>Speed style</label>
+      <div class="seg">
+        <button data-mode="natural">Natural</button><button data-mode="max">Max</button>
+      </div>
+    </div>
+    <div class="sub" id="modeHint"></div>
+    <div class="row"><label for="showBadge">Show on-screen badge</label><label class="switch"><input type="checkbox" id="showBadge"><span></span></label></div>
+  </div>
+
+  <div class="card">
+    <div class="sub">Time saved</div>
+    <div class="stat" id="saved">0s</div>
+    <div class="sub" id="breaks">0 ad breaks fast-forwarded</div>
+  </div>
+
+  <footer class="sub">
+    Ads still play, only faster.
+    <div class="links">
+      <a href="https://alock.abhigyan.tech/#request" target="_blank" rel="noopener">Request a site</a>
+      <a href="https://github.com/AbhigyanBafna/alock" target="_blank" rel="noopener">Source</a>
+    </div>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

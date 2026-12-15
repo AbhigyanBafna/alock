@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alock: privacy</title>
 <meta name="description" content="What alock collects. Short version: nothing.">
+<meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="icon128.png">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header>
+<header class="top">
   <a class="brand" href="./"><img src="icon128.png" alt="">alock</a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="https://github.com/AbhigyanBafna/alock">GitHub</a>
+  </nav>
 </header>
-<main>
+<main class="prose">
   <h1>Privacy</h1>
   <p class="muted">Last updated 15 December 2026</p>
 
   <h2>The extension</h2>
-  <ul>
+  <ul class="list plain">
     <li>alock runs only on hotstar.com. It looks at the video player on the page to tell when an ad is playing, and changes the playback speed of the ad.</li>
     <li>It does not collect, store or send your browsing history, what you watch, or anything on the page.</li>
     <li>It makes no network requests of its own. There is no server, no account and no analytics.</li>
@@ -26,7 +32,7 @@
   </ul>
 
   <h2>This website</h2>
-  <ul>
+  <ul class="list plain">
     <li>No cookies, no analytics, no trackers.</li>
     <li>The request form opens your own email app. If you send the email, I get your email address and whatever you wrote, like any email. I use it to read the request, and maybe to reply.</li>
   </ul>

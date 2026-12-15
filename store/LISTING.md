@@ -52,7 +52,7 @@ alock is an independent project and is not affiliated with, endorsed by, or conn
 - Marquee 1400×560 (optional): `store/promo-marquee-1400x560.png`
 - Screenshots, 1280×800 or 640×400, 1 to 5:
   1. `store/screenshot-1-1280x800.png`: JioHotstar mid-ad with the "Fast-forwarding ad" badge
-  2. The alock popup open (speed slider, style, time saved). Take a fresh one from the current build.
+  2. `store/screenshot-2-1280x800.png`: the alock popup (speed slider, style, time saved). The numbers in it are sample values.
 
 **Additional fields:**
 - Official URL / Homepage: https://alock.abhigyan.tech

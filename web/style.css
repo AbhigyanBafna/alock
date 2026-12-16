@@ -84,6 +84,7 @@ h1 {
   letter-spacing: -.035em; text-wrap: balance;
 }
 h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+.works { margin: -8px 0 20px; color: var(--muted); font-size: clamp(15px, 1.3vw, 17px); }
 .lede { font-size: clamp(18px, 1.6vw, 20px); color: #cfcdc6; max-width: 34em; margin-bottom: 28px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 
